@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:client": "vite",
+    "dev:client": "vite --host 0.0.0.0",
     "dev:server": "nodemon --watch server -e ts,js server/index.ts",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node scripts/copy-assets.cjs",
     "start": "node server/index.js",
     "test": "vitest run",
     "db:seed": "prisma db seed",

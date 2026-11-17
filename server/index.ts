@@ -1,22 +1,25 @@
 /**
- * Christmas List Backend — Express server with Prisma ORM.
+ * Christmas List — Express server with Prisma ORM.
  *
  * Endpoints:
  *   GET  /api/health          — Health check (returns item count)
  *   GET  /api/items           — List/filter/sort/paginate items
  *   GET  /api/items/:id       — Get single item by ID
  *   POST /api/items           — Create item from URL (scrapes name, image, price)
+ *
+ * In production, also serves the built React app on the same port.
  */
 
 import cors from 'cors'
 import express, { Request, Response } from 'express'
 import { PrismaClient } from '@prisma/client'
 import { ItemInput, scrapeItem } from './services/scrapeService.js'
+import { join } from 'path'
 
 // ─── Setup ───────────────────────────────────────────────────────────────────
 
 const app = express()
-const PORT = Number(process.env.BACKEND_PORT) || 3001
+const PORT = Number(process.env.PORT) || 3001
 const prisma = new PrismaClient()
 
 app.use(cors())
@@ -72,7 +75,6 @@ function parseFloatParam(q: string | undefined): number {
  */
 app.get('/api/items', async (req: Request, res: Response) => {
   try {
-    // Extract and validate query params
     const category = typeof req.query.category === 'string' ? req.query.category : undefined
     const q = typeof req.query.q === 'string' ? req.query.q : ''
     const minPrice = parseFloatParam(typeof req.query.minPrice === 'string' ? req.query.minPrice : undefined)
@@ -85,19 +87,16 @@ app.get('/api/items', async (req: Request, res: Response) => {
     const page = Number.isNaN(pageNum) || pageNum < 1 ? 1 : pageNum
     const pageSize = Math.min(Number.isNaN(pageSizeNum) || pageSizeNum < 1 ? 20 : pageSizeNum, 100)
 
-    // Validate sortBy
     if (!(VALID_SORT_FIELDS as readonly string[]).includes(sortByRaw)) {
       return res.status(400).json({ error: `Invalid sortBy. Choose from: ${VALID_SORT_FIELDS.join(', ')}` })
     }
     const sortField = sortByRaw as SortField
 
-    // Validate sortOrder
     if (!(VALID_SORT_ORDERS as readonly string[]).includes(sortOrderRaw)) {
       return res.status(400).json({ error: `Invalid sortOrder. Choose from: ${VALID_SORT_ORDERS.join(', ')}` })
     }
     const sortOrder = sortOrderRaw as SortOrder
 
-    // Build the where clause for Prisma
     const filters: Array<Record<string, unknown>> = []
 
     if (category) {
@@ -113,7 +112,6 @@ app.get('/api/items', async (req: Request, res: Response) => {
       })
     }
 
-    // Price filtering on the base price field
     if (!Number.isNaN(minPrice)) {
       filters.push({ price: { gte: minPrice } })
     }
@@ -122,13 +120,10 @@ app.get('/api/items', async (req: Request, res: Response) => {
     }
 
     const where = filters.length === 0 ? {} : { AND: filters }
-
     const skip = Math.max(0, page - 1) * pageSize
 
-    // Count total matching items
     const total = await prisma.item.count({ where: where as Record<string, unknown> })
 
-    // Fetch paginated items
     const items = await prisma.item.findMany({
       where: where as Record<string, unknown>,
       orderBy: { [sortField]: sortOrder },
@@ -180,14 +175,12 @@ app.post('/api/items', async (req: Request, res: Response) => {
 
     const result = await scrapeItem(body.url)
 
-    // Check for scrape errors
     if ('error' in result) {
       return res.status(422).json(result)
     }
 
     const itemInput = result as ItemInput
 
-    // Create the record; URL is unique so duplicate returns 409
     try {
       const item = await prisma.item.create({
         data: {
@@ -213,8 +206,22 @@ app.post('/api/items', async (req: Request, res: Response) => {
   }
 })
 
-// ─── Start server ────────────────────────────────────────────────────────────
+// ─── Serve built React app in production ────────────────────────────────────────
 
-app.listen(PORT, () => {
-  console.log(`Christmas List API running on http://localhost:${PORT}`)
+const isProduction = process.env.NODE_ENV === 'production'
+
+if (isProduction) {
+  const publicDir = join(__dirname, '..', 'public')
+  app.use(express.static(publicDir, { dotfiles: 'ignore' }))
+
+  // Client-side routing fallback: serve index.html for non-API routes
+  app.get(/^\/(?!api).*/, (_req, res) => {
+    res.sendFile(join(publicDir, 'index.html'))
+  })
+}
+
+// ─── Start server on all network interfaces (0.0.0.0) ────────────────────────
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Christmas List app running at http://localhost:${PORT}`)
 })
