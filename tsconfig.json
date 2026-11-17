@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    /* Visit https://aka.ms/tsjson to read more about this file */
+    "target": "ES2023",
+    "useDefineForClassFields": true,
+
+    /* Module settings */
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    /* JavaScript support */
+    "allowJs": true,
+    "checkJs": true,
+
+    /* Bundler mode */
+    "jsx": "react-jsx",
+    "outDir": "./dist",
+    "declaration": true,
+    "declarationMap": true,
+
+    /* Alias */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
+    /* Strict mode and type checking */
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+
+    /* Module resolution */
+    "moduleDetection": "force",
+    "noEmit": false,
+
+    /* Linting */
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true
+  },
+  "include": ["src", "server"],
+  "exclude": ["node_modules", "dist"]
+}
