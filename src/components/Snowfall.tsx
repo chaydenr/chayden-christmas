@@ -28,7 +28,6 @@ export function Snowfall({ count = 55 }: { count?: number }) {
     let h = 0;
     let raf = 0;
     const flakes: Flake[] = [];
-    const isDark = () => document.documentElement.classList.contains('dark');
 
     const spawn = (): Flake => ({
       x: Math.random() * w,
@@ -50,12 +49,23 @@ export function Snowfall({ count = 55 }: { count?: number }) {
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      const base = isDark() ? '244,243,236' : '40,38,34';
+      const base = '244,243,236';
       for (const f of flakes) {
-        ctx.fillStyle = `rgba(${base}, ${f.opacity})`;
+        // Add a subtle glow to each flake
+        const gradient = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 2);
+        gradient.addColorStop(0, `rgba(${base}, ${f.opacity})`);
+        gradient.addColorStop(1, `rgba(${base}, 0)`);
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw the actual flake
+        ctx.fillStyle = `rgba(${base}, ${f.opacity * 1.2})`;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
+
         f.y += f.speed;
         f.x += f.drift;
         if (f.y > h + 4) {

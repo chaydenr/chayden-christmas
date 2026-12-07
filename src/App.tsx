@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Snowfall } from '@/components/Snowfall';
+import { SleighIntro } from '@/components/SleighIntro';
 import { Header } from '@/components/Header';
 import { Stats } from '@/components/Stats';
 import { Toolbar } from '@/components/Toolbar';
@@ -14,6 +15,7 @@ import type { SortKey } from '@/types';
 type Theme = 'light' | 'dark';
 
 export default function App() {
+  const [introComplete, setIntroComplete] = useState(false);
   const [theme, setTheme] = useState<Theme>('light');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
@@ -60,16 +62,25 @@ export default function App() {
     setOnSaleOnly(false);
   };
 
+  if (!introComplete) {
+    return (
+      <div className="relative min-h-screen">
+        <Snowfall />
+        <SleighIntro onComplete={() => setIntroComplete(true)} />
+      </div>
+    );
+  }
+
   return (
     <div className="relative min-h-screen">
       <Snowfall />
       <div className="relative z-10">
         <Header theme={theme} onToggleTheme={toggleTheme} itemCount={items.length} />
 
-        <main className="mx-auto max-w-6xl px-4 sm:px-6">
+        <main className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
           <Stats stats={stats} />
 
-          <div className="mt-6">
+          <div className="mt-8">
             <Toolbar
               search={search}
               onSearch={setSearch}
@@ -86,7 +97,7 @@ export default function App() {
             />
           </div>
 
-          <div className="mt-6">
+          <div className="mt-8">
             {visible.length > 0 ? (
               <ItemGrid items={visible} />
             ) : (
