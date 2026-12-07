@@ -30,7 +30,9 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # npm ci skips rolldown's platform-specific optional bindings when the
+        # lockfile was generated on another OS, so use npm install instead.
+        run: npm install
 
       - name: Build
         run: npm run build
