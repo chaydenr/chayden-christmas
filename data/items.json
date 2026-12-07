@@ -9,18 +9,11 @@
       "price": 105,
       "currency": "USD",
       "category": "Apparel",
-      "source": "Saalt Studio"
-    },
-    {
-      "id": "eagles-retro-shorts",
-      "name": "Philadelphia Eagles Classic Victorian Retro Shorts",
-      "url": "https://chalk-line.com/products/philadelphia-eagles-classic-victorian-retro-shorts",
-      "image": "https://chalk-line.com/cdn/shop/files/PhiladelphiaEaglesClassicVictorianRetroShortsFront.jpg?v=1759278037&width=800",
-      "price": 60,
-      "salePrice": 42,
-      "currency": "USD",
-      "category": "Apparel",
-      "source": "Chalk Line"
+      "source": "Saalt Studio",
+      "details": [
+        "Size: Medium",
+        "Color: Charcoal"
+      ]
     },
     {
       "id": "abercrombie-lounge-pant",
@@ -31,7 +24,58 @@
       "currency": "USD",
       "category": "Apparel",
       "source": "Abercrombie",
-      "details": ["Size: Medium Short", "Color: Olive Gray"]
+      "details": [
+        "Size: Medium Short",
+        "Color: Olive Gray"
+      ]
+    },
+    {
+      "id": "eagles-retro-shorts",
+      "name": "Philadelphia Eagles Classic Victorian Retro Shorts",
+      "url": "https://chalk-line.com/products/philadelphia-eagles-classic-victorian-retro-shorts",
+      "image": "https://chalk-line.com/cdn/shop/files/PhiladelphiaEaglesClassicVictorianRetroShortsFront.jpg?v=1759278037&width=800",
+      "price": 60,
+      "salePrice": 42,
+      "currency": "USD",
+      "category": "Apparel",
+      "source": "Chalk Line",
+      "details": [
+        "Size: Small"
+      ]
+    },
+    {
+      "id": "the-dreamer-blanket",
+      "name": "The Dreamer Blanket",
+      "url": "https://comfrt.com/products/the-dreamer-blanket?variant=46408436777004",
+      "image": "https://comfrt.com/fast-image/comfrt/files/1_a2788f8f-8988-4b0c-9fc4-59ec6e5a661f.jpg?v=1796152479",
+      "price": 159,
+      "salePrice": null,
+      "currency": "USD",
+      "category": "Home",
+      "source": "COMFRT",
+      "details": ["Size: XL Dreamer", "Color: Brulee"]
+    },
+    {
+      "id": "ekkovision-beaters-white",
+      "name": "Ekkovision Lifestyle Beaters Tank Tops, 3 Pack",
+      "url": "https://a.co/d/09UcgIMn",
+      "price": 39.99,
+      "currency": "USD",
+      "category": "Apparel",
+      "source": "Amazon",
+      "note": "Cotton spandex, ribbed. $13.33 per tank.",
+      "details": ["Color: White", "Size: Medium"]
+    },
+    {
+      "id": "ekkovision-beaters-black",
+      "name": "Ekkovision Lifestyle Beaters Tank Tops, 3 Pack",
+      "url": "https://a.co/d/05nYikra",
+      "price": 39.99,
+      "currency": "USD",
+      "category": "Apparel",
+      "source": "Amazon",
+      "note": "Cotton spandex, ribbed. $13.33 per tank.",
+      "details": ["Color: Black", "Size: Medium"]
     }
   ]
 }
