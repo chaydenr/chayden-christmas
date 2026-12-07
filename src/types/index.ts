@@ -1,15 +1,32 @@
-export interface Item {
-  id: string
-  name: string
-  description: string | null
-  price: number
-  category: string
-  url: string | null
-  imageUrl: string | null
-  salePrice?: number | null
-  createdAt: string
-  updatedAt: string
+export interface WishlistItem {
+  /** Stable id, usually a slug derived from the item URL. */
+  id: string;
+  name: string;
+  /** The page the shopper should visit to buy the item. */
+  url: string;
+  image?: string;
+  /** Current (retail) price in `currency`. */
+  price: number;
+  /** If set and lower than `price`, the item is on sale. */
+  salePrice?: number | null;
+  currency?: string;
+  category?: string;
+  /** Retailer / store name, e.g. "Amazon". */
+  source?: string;
+  note?: string;
 }
 
-export type SortOption = 'price-asc' | 'price-desc' | 'name' | 'newest'
-export type CategoryFilter = 'all' | string
+export type SortKey = 'price-asc' | 'price-desc' | 'name' | 'category';
+
+export interface WishlistStats {
+  count: number;
+  totalValue: number;
+  onSaleCount: number;
+  totalSavings: number;
+}
+
+/** Shape of data/items.json. */
+export interface DataFile {
+  _updated?: string;
+  items: WishlistItem[];
+}

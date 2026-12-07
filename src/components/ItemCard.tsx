@@ -1,173 +1,107 @@
-import { useState, useRef, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { Heart, ExternalLink, ShoppingBag } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import type { Item } from '@/types'
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ExternalLink, PackageOpen, Percent, Tag } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
+import { currentPrice, discountPercent, formatPrice, isOnSale } from '@/lib/wishlist';
+import type { WishlistItem } from '@/types';
 
-const fallbackImage = '/placeholder-product.svg'
-
-interface ItemCardProps {
-  item: Item
-  index: number
-  onAddToWishlist: (name: string) => void
+function FallbackArt({ item }: { item: WishlistItem }) {
+  const initial = item.name.trim().charAt(0).toUpperCase() || '?';
+  return (
+    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-muted to-background">
+      <span className="text-6xl font-light text-muted-foreground/25">{initial}</span>
+      <PackageOpen className="absolute bottom-3 right-3 h-5 w-5 text-muted-foreground/20" />
+    </div>
+  );
 }
 
-export function ItemCard({ item, index, onAddToWishlist }: ItemCardProps) {
-  const [hovered, setHovered] = useState(false)
-  const [imageLoaded, setImageLoaded] = useState(false)
-  const [imageError, setImageError] = useState(false)
-  const timerRef = useRef<ReturnType<typeof setTimeout>>(null)
-
-  // Handle mouse leave - clear the delay timer
-  const handleMouseLeave = () => {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current)
-      setHovered(false)
-    }
-  }
-
-  const handleMouseEnter = () => {
-    // Delay showing hover state to avoid flicker on quick moves
-    timerRef.current = setTimeout(() => setHovered(true), 200)
-  }
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current)
-    }
-  }, [])
-
-  const handleImageError = () => {
-    setImageError(true)
-  }
-
-  const displayPrice = item.salePrice ?? item.price
-  const isOnSale = item.salePrice != null && item.salePrice < item.price
+export function ItemCard({ item, index }: { item: WishlistItem; index: number }) {
+  const [imgError, setImgError] = useState(false);
+  const sale = isOnSale(item);
+  const price = currentPrice(item);
+  const currency = item.currency ?? 'USD';
+  const discount = discountPercent(item);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
+    <motion.article
       layout
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: 'easeOut', delay: Math.min(index * 0.04, 0.5) }}
+      className="group h-full"
     >
-      <Card
-        className="group relative flex h-full flex-col overflow-hidden border-border/60 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-      >
-        {/* Image area */}
-        <div className="relative aspect-square w-full overflow-hidden bg-muted/30">
-          {!imageError ? (
+      <Card className="relative flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+        <div className="relative aspect-square w-full overflow-hidden bg-muted">
+          {!imgError && item.image ? (
             <img
-              src={item.imageUrl ?? fallbackImage}
+              src={item.image}
               alt={item.name}
-              onLoad={() => setImageLoaded(true)}
-              onError={handleImageError}
-              className={`h-full w-full object-cover transition-transform duration-500 ${
-                hovered ? 'scale-105' : 'scale-100'
-              }`}
+              loading="lazy"
+              onError={() => setImgError(true)}
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           ) : (
-            <div className="flex h-full items-center justify-center">
-              <Heart className="h-12 w-12 text-muted-foreground/30" />
-            </div>
+            <FallbackArt item={item} />
           )}
 
-          {/* Sale badge */}
-          {isOnSale && (
-            <Badge variant="sale" className="absolute left-3 top-3">
-              ON SALE
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/25 to-transparent" />
+
+          {sale && (
+            <Badge className="absolute left-3 top-3 bg-background/85 text-foreground backdrop-blur">
+              <Percent className="h-3 w-3" />
+              On Sale{discount > 0 ? ` · -${discount}%` : ''}
             </Badge>
           )}
 
-          {/* Hover overlay with actions */}
-          {hovered && (
-            <div className="absolute inset-0 bg-black/20 backdrop-blur-[1px] transition-opacity duration-300">
-              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 px-4">
-                <Button
-                  size="sm"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onAddToWishlist(item.name)
-                  }}
-                  className="gap-1.5 bg-[#C41E3A] text-white hover:bg-[#a01830]"
-                >
-                  <ShoppingBag className="h-4 w-4" />
-                  Add to Wishlist
-                </Button>
-              </div>
-            </div>
+          {item.category && (
+            <span className="absolute right-3 top-3 rounded-full bg-background/80 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-foreground backdrop-blur">
+              {item.category}
+            </span>
           )}
         </div>
 
-        {/* Content */}
-        <CardContent className="flex flex-1 flex-col p-4 sm:p-5">
-          {/* Category tag */}
-          <div className="mb-2 flex items-center justify-between">
-            <span className="inline-block rounded-full bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
-              {item.category}
-            </span>
-            {isOnSale && (
-              <span className="text-[10px] font-semibold text-[#C41E3A] uppercase tracking-wide">
-                Sale
-              </span>
-            )}
-          </div>
+        <CardContent className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+          {item.source && (
+            <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+              <Tag className="h-3 w-3" />
+              {item.source}
+            </div>
+          )}
 
-          {/* Item name */}
-          <h3 className="mb-1 line-clamp-2 text-sm font-semibold leading-snug sm:text-base">
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug sm:text-base">
             {item.name}
           </h3>
 
-          {/* Hover description snippet */}
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{
-              opacity: hovered && item.description ? 1 : 0,
-              height: hovered && item.description ? 'auto' : 0,
-            }}
-            className="overflow-hidden"
-          >
-            {item.description && (
-              <p className="text-xs text-muted-foreground line-clamp-3">
-                {item.description}
-              </p>
-            )}
-          </motion.div>
+          {item.note && <p className="line-clamp-2 text-xs text-muted-foreground">{item.note}</p>}
 
-          {/* Price */}
-          <div className="mt-auto flex items-end justify-between pt-3">
+          <div className="mt-auto flex items-end justify-between gap-2 pt-3">
             <div className="flex flex-col">
-              <span
-                className={`text-lg font-bold ${isOnSale ? 'text-[#C41E3A]' : 'text-foreground'}`}
-              >
-                ${displayPrice.toFixed(2)}
+              <span className="text-lg font-bold tabular-nums">
+                {formatPrice(price, currency)}
               </span>
-              {isOnSale && (
-                <span className="line-through text-xs text-muted-foreground">
-                  ${item.price.toFixed(2)}
+              {sale && (
+                <span className="text-xs tabular-nums text-muted-foreground line-through">
+                  {formatPrice(item.price, currency)}
                 </span>
               )}
             </div>
 
-            {/* Link icon */}
-            {item.url && (
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full p-1.5 text-muted-foreground opacity-0 transition-opacity duration-200 hover:text-foreground group-hover/parent:opacity-100"
-                aria-label={`View ${item.name} on external site`}
-              >
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            )}
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-foreground transition-all hover:opacity-90 active:scale-95',
+              )}
+            >
+              Shop
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
         </CardContent>
       </Card>
-    </motion.div>
-  )
+    </motion.article>
+  );
 }

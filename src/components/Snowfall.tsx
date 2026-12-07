@@ -1,90 +1,89 @@
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef } from 'react';
 
-interface Snowflake {
-  x: number
-  y: number
-  size: number
-  opacity: number
-  speed: number
-  drift: number
+interface Flake {
+  x: number;
+  y: number;
+  r: number;
+  speed: number;
+  drift: number;
+  opacity: number;
 }
 
-export function Snowfall() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const flakesRef = useRef<Snowflake[]>([])
-  const animFrameRef = useRef<number>(0)
-
-  const createSnowflakes = useCallback((width: number, height: number): Snowflake[] => {
-    const flakes: Snowflake[] = []
-    const count = Math.floor((width * height) / 8000) // Responsive count
-    for (let i = 0; i < Math.min(count, 120); i++) {
-      flakes.push({
-        x: Math.random() * width,
-        y: Math.random() * height - height,
-        size: Math.random() * 3 + 1,
-        opacity: Math.random() * 0.6 + 0.2,
-        speed: Math.random() * 1.5 + 0.5,
-        drift: Math.random() * 2 - 1,
-      })
-    }
-    return flakes
-  }, [])
+/**
+ * Subtle, theme-aware snow. Renders on a fixed full-screen canvas behind the
+ * content and honors `prefers-reduced-motion`.
+ */
+export function Snowfall({ count = 55 }: { count?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    let animationFrameId: number
+    let w = 0;
+    let h = 0;
+    let raf = 0;
+    const flakes: Flake[] = [];
+    const isDark = () => document.documentElement.classList.contains('dark');
+
+    const spawn = (): Flake => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.8 + 0.8,
+      speed: Math.random() * 0.7 + 0.3,
+      drift: Math.random() * 0.5 - 0.25,
+      opacity: Math.random() * 0.45 + 0.15,
+    });
 
     const resize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-      flakesRef.current = createSnowflakes(canvas.width, canvas.height)
-    }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
 
-    resize()
-    window.addEventListener('resize', resize)
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const flakes = flakesRef.current
-
-      for (const flake of flakes) {
-        ctx.beginPath()
-        ctx.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`
-        ctx.fill()
-
-        flake.y += flake.speed
-        flake.x += Math.sin(flake.y / 50) * flake.drift * 0.5
-
-        // Reset when off screen
-        if (flake.y > canvas.height + 10) {
-          flake.y = -10
-          flake.x = Math.random() * canvas.width
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      const base = isDark() ? '244,243,236' : '40,38,34';
+      for (const f of flakes) {
+        ctx.fillStyle = `rgba(${base}, ${f.opacity})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        f.y += f.speed;
+        f.x += f.drift;
+        if (f.y > h + 4) {
+          f.y = -4;
+          f.x = Math.random() * w;
         }
+        if (f.x > w + 4) f.x = -4;
+        if (f.x < -4) f.x = w + 4;
       }
+      raf = requestAnimationFrame(draw);
+    };
 
-      animationFrameId = requestAnimationFrame(animate)
-    }
-
-    animate()
+    resize();
+    for (let i = 0; i < count; i++) flakes.push(spawn());
+    draw();
+    window.addEventListener('resize', resize);
 
     return () => {
-      window.removeEventListener('resize', resize)
-      cancelAnimationFrame(animationFrameId)
-    }
-  }, [createSnowflakes])
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+    };
+  }, [count]);
 
   return (
     <canvas
-      ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0"
-      style={{ background: 'transparent' }}
+      ref={ref}
       aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
     />
-  )
+  );
 }

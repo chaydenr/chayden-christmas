@@ -1,46 +1,27 @@
 {
   "compilerOptions": {
-    /* Visit https://aka.ms/tsjson to read more about this file */
-    "target": "ES2023",
+    "target": "ES2022",
     "useDefineForClassFields": true,
-
-    /* Module settings */
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
+    "skipLibCheck": true,
     "moduleResolution": "bundler",
-    /* JavaScript support */
-    "allowJs": true,
-    "checkJs": true,
-
-    /* Bundler mode */
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
     "jsx": "react-jsx",
-    "outDir": "./dist",
-    "declaration": true,
-    "declarationMap": true,
-
-    /* Alias */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "resolveJsonModule": true,
+    "types": ["node"],
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
-    },
-
-    /* Strict mode and type checking */
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "skipLibCheck": true,
-
-    /* Module resolution */
-    "moduleDetection": "force",
-    "noEmit": false,
-
-    /* Linting */
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "noFallthroughCasesInSwitch": true,
-    "esModuleInterop": true
+    }
   },
-  "include": ["src", "server"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src", "vite.config.ts"]
 }

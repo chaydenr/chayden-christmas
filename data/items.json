@@ -1,0 +1,134 @@
+{
+  "_updated": "2026-11-26",
+  "items": [
+    {
+      "id": "sony-wh1000xm5",
+      "name": "Sony WH-1000XM5 Headphones",
+      "url": "https://www.example.com/sony-wh1000xm5",
+      "image": "https://picsum.photos/seed/sony-xm5/800/800?grayscale",
+      "price": 249.99,
+      "salePrice": 199.99,
+      "currency": "USD",
+      "category": "Electronics",
+      "source": "Amazon",
+      "note": "Best-in-class noise cancelling for the commute."
+    },
+    {
+      "id": "keychron-k8",
+      "name": "Keychron K8 Mechanical Keyboard",
+      "url": "https://www.example.com/keychron-k8",
+      "image": "https://picsum.photos/seed/keychron/800/800?grayscale",
+      "price": 129.0,
+      "currency": "USD",
+      "category": "Electronics",
+      "source": "Keychron"
+    },
+    {
+      "id": "anker-65w",
+      "name": "Anker 65W USB-C Charger",
+      "url": "https://www.example.com/anker-65w",
+      "image": "https://picsum.photos/seed/anker/800/800?grayscale",
+      "price": 35.0,
+      "salePrice": 27.5,
+      "currency": "USD",
+      "category": "Electronics",
+      "source": "Anker"
+    },
+    {
+      "id": "wool-overcoat",
+      "name": "Wool-Blend Overcoat",
+      "url": "https://www.example.com/wool-overcoat",
+      "image": "https://picsum.photos/seed/overcoat/800/800?grayscale",
+      "price": 320.0,
+      "currency": "USD",
+      "category": "Apparel",
+      "source": "Nordstrom",
+      "note": "Charcoal, size M."
+    },
+    {
+      "id": "name-of-the-wind",
+      "name": "The Name of the Wind — Patrick Rothfuss",
+      "url": "https://www.example.com/name-of-the-wind",
+      "image": "https://picsum.photos/seed/name-of-wind/800/800?grayscale",
+      "price": 16.99,
+      "salePrice": 12.99,
+      "currency": "USD",
+      "category": "Books",
+      "source": "Bookshop.org"
+    },
+    {
+      "id": "dune-deluxe",
+      "name": "Dune (Deluxe Edition) — Frank Herbert",
+      "url": "https://www.example.com/dune-deluxe",
+      "image": "https://picsum.photos/seed/dune/800/800?grayscale",
+      "price": 22.0,
+      "currency": "USD",
+      "category": "Books",
+      "source": "Amazon"
+    },
+    {
+      "id": "pour-over-set",
+      "name": "Ceramic Pour-Over Coffee Set",
+      "url": "https://www.example.com/pour-over",
+      "image": "https://picsum.photos/seed/pourover/800/800?grayscale",
+      "price": 48.0,
+      "currency": "USD",
+      "category": "Home",
+      "source": "West Elm"
+    },
+    {
+      "id": "candle-trio",
+      "name": "Scented Soy Candle Trio",
+      "url": "https://www.example.com/candle-trio",
+      "image": "https://picsum.photos/seed/candles/800/800?grayscale",
+      "price": 32.0,
+      "salePrice": 24.0,
+      "currency": "USD",
+      "category": "Home",
+      "source": "Crate & Barrel"
+    },
+    {
+      "id": "leather-wallet",
+      "name": "Full-Grain Leather Card Wallet",
+      "url": "https://www.example.com/leather-wallet",
+      "image": "https://picsum.photos/seed/wallet/800/800?grayscale",
+      "price": 39.5,
+      "salePrice": 29.5,
+      "currency": "USD",
+      "category": "Accessories",
+      "source": "Bellroy"
+    },
+    {
+      "id": "water-bottle",
+      "name": "Insulated Steel Water Bottle",
+      "url": "https://www.example.com/water-bottle",
+      "image": "https://picsum.photos/seed/bottle/800/800?grayscale",
+      "price": 28.0,
+      "currency": "USD",
+      "category": "Accessories",
+      "source": "Hydro Flask"
+    },
+    {
+      "id": "building-blocks",
+      "name": "Vintage Wooden Building Blocks",
+      "url": "https://www.example.com/blocks",
+      "image": "https://picsum.photos/seed/blocks/800/800?grayscale",
+      "price": 24.0,
+      "currency": "USD",
+      "category": "Toys",
+      "source": "Mint"
+    },
+    {
+      "id": "turntable",
+      "name": "Belt & Brass Turntable",
+      "url": "https://www.example.com/turntable",
+      "image": "https://picsum.photos/seed/turntable/800/800?grayscale",
+      "price": 189.0,
+      "salePrice": 149.0,
+      "currency": "USD",
+      "category": "Music",
+      "source": "Best Buy",
+      "note": "With a preinstalled cartridge."
+    }
+  ]
+}

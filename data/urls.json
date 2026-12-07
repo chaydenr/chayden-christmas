@@ -1,0 +1,18 @@
+{
+  "_readme": "Add product URLs here and run `npm run fetch-items`. The script parses each page for the image, name and price and writes data/items.json, which the site reads. Optional fields: category, source, note, currency.",
+  "urls": [
+    {
+      "url": "https://www.example.com/sony-wh1000xm5",
+      "category": "Electronics",
+      "note": "Noise-cancelling, my daily driver."
+    },
+    {
+      "url": "https://www.example.com/keychron-k8",
+      "category": "Electronics"
+    },
+    {
+      "url": "https://www.example.com/dune-deluxe",
+      "category": "Books"
+    }
+  ]
+}

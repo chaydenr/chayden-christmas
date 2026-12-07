@@ -1,52 +1,54 @@
-import { Snowfall } from './Snowfall'
-import { Star, Snowflake } from 'lucide-react'
+import { motion } from 'framer-motion';
+import { Gift, Moon, Sun } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-export function Header() {
+interface HeaderProps {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+  itemCount: number;
+}
+
+export function Header({ theme, onToggleTheme, itemCount }: HeaderProps) {
   return (
-    <header className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12 sm:pb-8">
-      {/* Background snowfall */}
-      <div aria-hidden="true">
-        <Snowfall />
+    <header className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 pt-16 pb-8 text-center sm:px-6 sm:pt-24">
+      <div className="flex w-full items-center justify-between">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
+          <Gift className="h-3.5 w-3.5" />
+          2026 Wishlist
+        </span>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={onToggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="border border-border bg-card/70 backdrop-blur"
+        >
+          {theme === 'dark' ? (
+            <Sun className="h-4 w-4" />
+          ) : (
+            <Moon className="h-4 w-4" />
+          )}
+        </Button>
       </div>
 
-      {/* Hero content - centered on top of snowfall */}
-      <div className="relative z-10 flex flex-col items-center text-center">
-        {/* Decorative elements */}
-        <div className="mb-4 flex items-center gap-2 text-muted-foreground/60">
-          <Snowflake className="h-4 w-4" />
-          <span className="text-xs font-medium tracking-widest uppercase sm:text-sm">Holiday Wish List</span>
-          <Star className="h-4 w-4 fill-current" />
-          <Snowflake className="h-4 w-4" />
-        </div>
-
-        {/* Main title */}
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl">
-          Chayden&apos;s 2026{' '}
-          <span className="bg-gradient-to-r from-[#C41E3A] to-[#D4A017] bg-clip-text text-transparent">
-            Christmas List
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+        className="flex flex-col items-center gap-4"
+      >
+        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
+          Chayden&rsquo;s
+          <br className="sm:hidden" />
+          <span className="block bg-gradient-to-b from-foreground to-foreground/60 bg-clip-text text-transparent">
+            2026 Christmas List
           </span>
         </h1>
-
-        {/* Subtitle */}
-        <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg sm:leading-relaxed">
-          Browse my wishlist and make this holiday season bright ✨
+        <p className="max-w-md text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
+          A curated, ever-updating wishlist. Browse, search, and shop {itemCount} wish
+          {itemCount === 1 ? '' : 'es'} — a few are already on sale.
         </p>
-
-        {/* Decorative divider */}
-        <div className="mt-6 flex items-center gap-3">
-          <div className="h-px w-12 bg-gradient-to-r from-transparent to-border" />
-          <div className="flex h-2 w-2 rounded-full bg-[#C41E3A]/80" />
-          <div className="h-px w-12 bg-gradient-to-l from-transparent to-border" />
-        </div>
-
-        {/* Stats pill */}
-        <div className="mt-6 flex items-center gap-4 rounded-full border border-border/50 bg-white/80 px-6 py-2 backdrop-blur-sm">
-          <span className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
-            <Snowflake className="h-3.5 w-3.5" />
-            Curated with care
-          </span>
-        </div>
-      </div>
+      </motion.div>
     </header>
-  )
+  );
 }

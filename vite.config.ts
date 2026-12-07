@@ -1,30 +1,21 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import path from 'path'
-import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-
+// Relative base so the built site works on GitHub Pages (a subpath like
+// /chayden-christmas/) as well as local `vite preview` at the root.
+// Override with VITE_BASE for a custom base (see .env.example).
 export default defineConfig({
-  plugins: [react()],
+  base: process.env.VITE_BASE ?? './',
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  // Output to ./public/ so it can be easily moved into dist/ for Express in production
   build: {
-    outDir: 'public',
-    emptyOutDir: true,
+    target: 'es2022',
+    sourcemap: false,
   },
-  server: {
-    host: '0.0.0.0', // expose on local network (phone, tablet, etc.)
-    port: 5173,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3001',
-        changeOrigin: true,
-      },
-    },
-  },
-})
+});

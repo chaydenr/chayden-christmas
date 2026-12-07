@@ -1,32 +1,90 @@
-# React + TypeScript + Vite
+# Chayden's 2026 Christmas List
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, monochrome wishlist anyone can **browse, search and shop**. It's a
+fully static site, so it runs for free on
+[GitHub Pages](https://pages.github.com/) with no server.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19 + Vite + TypeScript** — a single-page app.
+- **Tailwind CSS v4** for styling, **shadcn/ui**-style primitives.
+- **framer-motion** for the motion, **lucide-react** for icons, **Geist** font.
+- **Vitest** for the logic tests.
+- **No backend, no database** — the list lives in `data/items.json`, which is the
+  single source of truth the UI reads at build time.
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev        # local dev server
+npm run build      # type-check + production build into dist/
+npm run test       # unit tests
+npm run lint       # eslint
+```
 
-## Expanding the Oxlint configuration
+## Adding items
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+You have two ways to update the list — both write `data/items.json`, which the
+site then renders.
 
-```json
+### 1. From a product URL (recommended)
+
+Add the URL to `data/urls.json` (optionally with a `category`, `source`,
+`note` or `currency`), then:
+
+```bash
+npm run fetch-items            # parse every URL in data/urls.json
+npm run fetch-items -- https://shop.example.com/great-gift   # one-off
+```
+
+The script parses each page's **Open Graph** meta tags and **JSON-LD** product
+data to pull the **image, name and price**, detects **sale** pricing when a
+store lists multiple offers, and merges the result into `data/items.json`.
+Hand-set fields (`category`, `source`, `note`, `currency`) always win over what
+the page reports. Some stores block scrapers — if a URL fails, the existing
+data is kept and you can fill it in by hand.
+
+### 2. Edit the JSON directly
+
+Just edit `data/items.json` by hand. Each item:
+
+```jsonc
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  "id": "sony-wh1000xm5",
+  "name": "Sony WH-1000XM5 Headphones",
+  "url": "https://www.example.com/sony-wh1000xm5",
+  "image": "https://…/photo.jpg",   // optional — a monochrome placeholder is shown if missing
+  "price": 249.99,
+  "salePrice": 199.99,              // optional — when lower than price, the item is "on sale"
+  "currency": "USD",                // optional, defaults to USD
+  "category": "Electronics",        // optional — used for the filter chips
+  "source": "Amazon",               // optional — the retailer
+  "note": "noise-cancelling"        // optional — shown under the title
 }
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+> The list currently ships with **dummy items** so you can fine-tune the UI.
+> Swap them for real URLs whenever you're ready.
+
+## Deploying to GitHub Pages
+
+1. Push the repo (`chaydenr/chayden-christmas`).
+2. **Settings → Pages → Build and deployment → Source** → *Deploy from a branch*,
+   pick `main`, and choose the **`/root`** folder.
+3. The app uses a relative asset base (`VITE_BASE=./` by default), so it works at
+   `https://chaydenr.github.io/chayden-christmas/` with no extra config.
+
+## How it's organized
+
+```
+data/
+  items.json       ← the wishlist (what the UI renders)
+  urls.json        ← product URLs to fetch
+scripts/
+  fetch-items.mjs  ← parses pages → writes data/items.json
+src/
+  components/       ← Header, Stats, Toolbar, ItemCard, ItemGrid, …
+  lib/              ← wishlist logic (filter/sort/stats) + data loading
+  hooks/            ← useDebounce, useCountUp
+```
