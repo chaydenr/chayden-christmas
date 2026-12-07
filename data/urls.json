@@ -13,6 +13,11 @@
     {
       "url": "https://www.example.com/dune-deluxe",
       "category": "Books"
+    },
+    {
+      "url": "https://saaltstudio.com/products/crochet-jersey?variant=47897582272670",
+      "category": "Apparel",
+      "source": "Saalt Studio"
     }
   ]
 }

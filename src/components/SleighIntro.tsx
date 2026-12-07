@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import santaSleigh from '@/assets/santa-sleigh.jpg';
+import santaSleigh from '@/assets/santa-sleigh.gif';
 
 interface SleighIntroProps {
   onComplete: () => void;
@@ -48,8 +48,8 @@ export function SleighIntro({ onComplete }: SleighIntroProps) {
         initial={{ x: '-150vw', y: 0 }}
         animate={
           phase === 'enter'
-            ? { x: ['150vw', '-50vw'], y: [0, -20, 0, -15, 0] }
-            : { x: '-150vw' }
+            ? { x: ['-150vw', '100vw'], y: [0, -20, 0, -15, 0] }
+            : { x: '150vw' }
         }
         transition={
           phase === 'enter'

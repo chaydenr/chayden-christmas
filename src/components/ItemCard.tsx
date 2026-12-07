@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, PackageOpen, Tag, Heart, Sparkles } from 'lucide-react';
+import { ExternalLink, PackageOpen, Tag, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { currentPrice, discountPercent, formatPrice, isOnSale } from '@/lib/wishlist';
@@ -18,7 +18,6 @@ function FallbackArt({ item }: { item: WishlistItem }) {
 
 export function ItemCard({ item, index }: { item: WishlistItem; index: number }) {
   const [imgError, setImgError] = useState(false);
-  const [liked, setLiked] = useState(false);
   const sale = isOnSale(item);
   const price = currentPrice(item);
   const currency = item.currency ?? 'USD';
@@ -76,22 +75,24 @@ export function ItemCard({ item, index }: { item: WishlistItem; index: number })
             </span>
           )}
 
-          {/* Like button (visual only for now) */}
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              setLiked(!liked);
-            }}
-            className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 backdrop-blur-md transition-all hover:bg-black/60 active:scale-90"
-            aria-label={liked ? 'Remove from favorites' : 'Add to favorites'}
-          >
-            <Heart
-              className={cn(
-                'h-4 w-4 transition-all',
-                liked ? 'fill-christmas-red text-christmas-red' : 'text-white/70',
-              )}
-            />
-          </button>
+          {/* Key detail pills (size, color, …) floating over the image */}
+          {item.details && item.details.length > 0 && (
+            <motion.div
+              initial={{ y: 12, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.35 + index * 0.05, duration: 0.4 }}
+              className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5"
+            >
+              {item.details.map((detail) => (
+                <span
+                  key={detail}
+                  className="rounded-full bg-black/50 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg ring-1 ring-white/25 backdrop-blur-md"
+                >
+                  {detail}
+                </span>
+              ))}
+            </motion.div>
+          )}
         </div>
 
         {/* Content section */}

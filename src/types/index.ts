@@ -14,6 +14,8 @@ export interface WishlistItem {
   /** Retailer / store name, e.g. "Amazon". */
   source?: string;
   note?: string;
+  /** Short key attributes (e.g. size, color) rendered as pills over the image. */
+  details?: string[];
 }
 
 export type SortKey = 'price-asc' | 'price-desc' | 'name' | 'category';
