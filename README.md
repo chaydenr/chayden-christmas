@@ -69,11 +69,15 @@ Just edit `data/items.json` by hand. Each item:
 
 ## Deploying to GitHub Pages
 
-1. Push the repo (`chaydenr/chayden-christmas`).
-2. **Settings → Pages → Build and deployment → Source** → *Deploy from a branch*,
-   pick `main`, and choose the **`/root`** folder.
-3. The app uses a relative asset base (`VITE_BASE=./` by default), so it works at
-   `https://chaydenr.github.io/chayden-christmas/` with no extra config.
+The site is published by GitHub Actions
+([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)): every push to
+`main` runs `npm ci && npm run build` and deploys `dist/` to Pages.
+
+- **Live site:** <https://chaydenr.github.io/chayden-christmas/>
+- **Settings → Pages → Source** is set to *GitHub Actions* — leave it that way
+  (don't switch to "Deploy from a branch").
+- The app uses a relative asset base (`VITE_BASE=./` by default), so it works at
+  that subpath with no extra config. To redeploy, just push to `main`.
 
 ## How it's organized
 
