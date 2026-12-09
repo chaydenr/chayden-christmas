@@ -24,7 +24,11 @@ export function ItemCard({ item, index }: { item: WishlistItem; index: number })
   const discount = discountPercent(item);
 
   return (
-    <motion.article
+    <motion.a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Shop ${item.name}`}
       layout
       initial={{ opacity: 0, y: 20, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -33,9 +37,9 @@ export function ItemCard({ item, index }: { item: WishlistItem; index: number })
         ease: [0.22, 1, 0.36, 1],
         delay: Math.min(index * 0.05, 0.6),
       }}
-      className="group h-full"
+      className="group block h-full rounded-2xl text-inherit no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <div className="glass-panel relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
+      <div className="glass-panel relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl active:scale-[0.99]">
         {/* Image section */}
         <div className="relative aspect-square w-full overflow-hidden">
           {!imgError && item.image ? (
@@ -126,17 +130,15 @@ export function ItemCard({ item, index }: { item: WishlistItem; index: number })
               )}
             </div>
 
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
+            <span
+              aria-hidden="true"
               className={cn(
-                'glass-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all hover:scale-105 active:scale-95',
+                'glass-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all group-hover:scale-105',
               )}
             >
               Shop
               <ExternalLink className="h-4 w-4" />
-            </a>
+            </span>
           </div>
         </div>
 
@@ -145,6 +147,6 @@ export function ItemCard({ item, index }: { item: WishlistItem; index: number })
           <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-500/10 to-purple-500/10" />
         </div>
       </div>
-    </motion.article>
+    </motion.a>
   );
 }

@@ -178,3 +178,106 @@
     }
   }
 }
+
+/* Money raining down in the footer */
+.money-bill {
+  top: -8%;
+  opacity: 0;
+  animation-name: money-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: top, opacity, transform;
+}
+
+@keyframes money-fall {
+  0% {
+    top: -8%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Gentle side-to-side float so bills drift rather than drop straight down */
+.money-sway {
+  animation-name: money-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes money-sway {
+  0% {
+    transform: translateX(calc(var(--sway, 12px) * -1)) rotate(calc(var(--tilt, 12deg) * -1));
+  }
+  100% {
+    transform: translateX(var(--sway, 12px)) rotate(var(--tilt, 12deg));
+  }
+}
+
+/* Bills thrown by clicking the elf: pop out, arc, then flutter to the ground */
+.money-burst {
+  opacity: 0;
+  animation-name: money-burst;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.6, 1);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes money-burst {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.4);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate(calc(-50% + var(--dx) * 0.6), calc(-50% - 46px))
+      rotate(calc(var(--rot) * 0.35)) scale(1);
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--fall)))
+      rotate(var(--rot)) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* Blinking hint over the elf; dismisses with a fade on first click */
+.hint-blink {
+  animation: hint-blink 1.6s ease-in-out infinite;
+}
+
+.hint-dismiss {
+  animation:
+    hint-blink 1.6s ease-in-out infinite,
+    hint-fade 0.5s ease forwards;
+}
+
+@keyframes hint-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes hint-fade {
+  to {
+    opacity: 0;
+  }
+}

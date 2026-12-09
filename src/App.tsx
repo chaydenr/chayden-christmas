@@ -6,7 +6,7 @@ import { Toolbar } from '@/components/Toolbar';
 import { ItemGrid } from '@/components/ItemGrid';
 import { EmptyState } from '@/components/EmptyState';
 import { Footer } from '@/components/Footer';
-import { items, updatedAt } from '@/lib/data';
+import { items } from '@/lib/data';
 import { useDebounce } from '@/hooks/useDebounce';
 import { filterItems, sortItems, uniqueCategories } from '@/lib/wishlist';
 import type { SortKey } from '@/types';
@@ -74,7 +74,7 @@ export default function App() {
           </div>
         </main>
 
-        <Footer updatedAt={updatedAt} />
+        <Footer />
       </div>
     </div>
   );
