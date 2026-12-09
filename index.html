@@ -3,12 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Chayden's 2026 Christmas List — browse, search and shop the wishlist."
     />
-    <meta name="theme-color" content="#faf9f6" />
+    <!-- Safari 26+ ignores theme-color and tints its toolbars from the page itself.
+         Kept for browsers that still read it (e.g. Chrome on Android); it must match
+         the page background or those browsers render a light bar over a dark page. -->
+    <meta name="theme-color" content="#050810" />
+    <meta name="color-scheme" content="dark" />
     <title>Chayden's 2026 Christmas List</title>
     <script>
       // Apply the saved/system theme before paint to avoid a flash.
