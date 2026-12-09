@@ -10,10 +10,7 @@
       "currency": "USD",
       "category": "Apparel",
       "source": "Saalt Studio",
-      "details": [
-        "Size: Medium",
-        "Color: Charcoal"
-      ]
+      "details": ["Size: Medium", "Color: Charcoal"]
     },
     {
       "id": "abercrombie-lounge-pant",
@@ -24,10 +21,7 @@
       "currency": "USD",
       "category": "Apparel",
       "source": "Abercrombie",
-      "details": [
-        "Size: Medium Short",
-        "Color: Olive Gray"
-      ]
+      "details": ["Size: Medium Short", "Color: Olive Gray"]
     },
     {
       "id": "eagles-retro-shorts",
@@ -39,9 +33,7 @@
       "currency": "USD",
       "category": "Apparel",
       "source": "Chalk Line",
-      "details": [
-        "Size: Small"
-      ]
+      "details": ["Size: Small"]
     },
     {
       "id": "the-dreamer-blanket",
@@ -76,6 +68,17 @@
       "source": "Amazon",
       "note": "Cotton spandex, ribbed. $13.33 per tank.",
       "details": ["Color: Black", "Size: Medium"]
+    },
+    {
+      "id": "eagles-quarter-zip-fleece",
+      "name": "Philadelphia Eagles Unisex Quarter-Zip Fleece - Black",
+      "url": "https://wearethewildco.com/products/wc449aaphiblkf26-black-boxy-quarter-zip-fleece?variant=68325793333499",
+      "image": "https://wearethewildco.com/cdn/shop/files/20625TWC_Target_August_Cam2-3333.jpg?v=1792433291&width=800",
+      "price": 129.99,
+      "currency": "USD",
+      "category": "Apparel",
+      "source": "The Wild Co.",
+      "details": ["Color: Black", "Size: Large"]
     }
   ]
 }
